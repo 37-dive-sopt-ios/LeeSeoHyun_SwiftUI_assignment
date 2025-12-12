@@ -27,6 +27,21 @@ extension Font {
         }
     }
     
+    enum CustomPretendard {
+        case head_b_24
+        case head_b_18
+        case head_b_16
+        case head_b_14
+        case head_b_13
+        case title_sb_18
+        case title_sb_14
+        case title_sb_10
+        case body_r_14
+        case body_r_13
+        case body_r_12
+        case body_r_10
+    }
+    
     static func pretendard(type: Pretendard, size: CGFloat) -> Font {
         return .custom(type.value, size: size)
     }
@@ -66,5 +81,49 @@ extension Font {
     }
     static var body_r_10: Font {
         return .pretendard(type: .regular, size: 10)
+    }
+}
+
+extension Font.CustomPretendard {
+    var font: Font {
+        switch self {
+        case .head_b_24:
+            return .head_b_24
+        case .head_b_18:
+            return .head_b_18
+        case .head_b_16:
+            return .head_b_16
+        case .head_b_14:
+            return .head_b_14
+        case .head_b_13:
+            return .head_b_13
+        case .title_sb_18:
+            return .title_sb_18
+        case .title_sb_14:
+            return .title_sb_14
+        case .title_sb_10:
+            return .title_sb_10
+        case .body_r_14:
+            return .body_r_14
+        case .body_r_13:
+            return .body_r_13
+        case .body_r_12:
+            return .body_r_12
+        case .body_r_10:
+            return .body_r_10
+        }
+    }
+    
+    var kerning: CGFloat {
+        switch self {
+        case .head_b_24, .head_b_18, .head_b_16:
+            return -0.2
+        case .title_sb_18, .body_r_13, .body_r_12:
+            return -0.3
+        case .head_b_14, .body_r_14, .body_r_10:
+            return -0.4
+        case .head_b_13, .title_sb_14, .title_sb_10:
+            return -0.6
+        }
     }
 }
