@@ -11,7 +11,7 @@ import SwiftUI
 struct SOPT_SwiftUI_assignmentApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            TabBarView()
         }
     }
 }
